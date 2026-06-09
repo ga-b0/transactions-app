@@ -11,6 +11,10 @@
 npm-debug.log
 yarn-error.log
 
+# pnpm
+pnpm-lock.yaml
+.pnpm-store/
+
 # IDEs and editors
 .idea/
 .project
