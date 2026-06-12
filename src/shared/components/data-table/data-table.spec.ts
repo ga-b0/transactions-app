@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { By } from '@angular/platform-browser'
 import { MatPaginator, PageEvent } from '@angular/material/paginator'
 import { DataTable } from './data-table'
-import { ColumnDef } from '../interfaces/column-def.interface'
+import { ColumnDef } from '../../interfaces/column-def.interface'
 
 interface Row {
   id: number
@@ -24,13 +24,15 @@ describe('DataTable', () => {
   let component: DataTable<Row>
   let el: HTMLElement
 
-  function render(overrides: Partial<{
-    rows: Row[]
-    loading: boolean
-    hasError: boolean
-    showActions: boolean
-    emptyMessage: string
-  }> = {}) {
+  function render(
+    overrides: Partial<{
+      rows: Row[]
+      loading: boolean
+      hasError: boolean
+      showActions: boolean
+      emptyMessage: string
+    }> = {}
+  ) {
     fixture.componentRef.setInput('columns', COLUMNS)
     fixture.componentRef.setInput('rows', overrides.rows ?? ROWS)
     fixture.componentRef.setInput('loading', overrides.loading ?? false)
@@ -108,7 +110,6 @@ describe('DataTable', () => {
       expect(el.querySelector('table')).toBeNull()
     })
   })
-
 
   describe('empty state', () => {
     it('shows default empty message', () => {

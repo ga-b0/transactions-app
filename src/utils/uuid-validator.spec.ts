@@ -2,8 +2,7 @@ import { FormControl } from '@angular/forms'
 import { uuidValidator } from './uuid-validator'
 
 describe('uuidValidator', () => {
-  const valid = (value: string) =>
-    uuidValidator(new FormControl(value))
+  const valid = (value: string) => uuidValidator(new FormControl(value))
 
   it('returns null for empty string', () => {
     expect(valid('')).toBeNull()

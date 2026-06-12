@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core'
 import { MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog'
 import { MatButtonModule } from '@angular/material/button'
-import { ConfirmDialogData } from '../interfaces/confirm-dialog.interface'
+import { ConfirmDialogData } from '../../interfaces/confirm-dialog.interface'
 
 @Component({
   selector: 'app-confirm-dialog',

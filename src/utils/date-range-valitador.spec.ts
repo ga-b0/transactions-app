@@ -7,7 +7,7 @@ function makeGroup(dateFrom: Date | null, dateTo: Date | null) {
       dateFrom: new FormControl(dateFrom),
       dateTo: new FormControl(dateTo),
     },
-    { validators: dateRangeValidator },
+    { validators: dateRangeValidator }
   )
 }
 
@@ -30,14 +30,12 @@ describe('dateRangeValidator', () => {
   })
 
   it('returns null when dateFrom is before dateTo', () => {
-    expect(
-      makeGroup(new Date('2024-01-01'), new Date('2024-12-31')).errors,
-    ).toBeNull()
+    expect(makeGroup(new Date('2024-01-01'), new Date('2024-12-31')).errors).toBeNull()
   })
 
   it('returns { dateRange: true } when dateFrom is after dateTo', () => {
-    expect(
-      makeGroup(new Date('2024-12-31'), new Date('2024-01-01')).errors,
-    ).toEqual({ dateRange: true })
+    expect(makeGroup(new Date('2024-12-31'), new Date('2024-01-01')).errors).toEqual({
+      dateRange: true,
+    })
   })
 })

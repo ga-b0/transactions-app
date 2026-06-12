@@ -1,4 +1,4 @@
-import { AbstractControl, ValidationErrors } from "@angular/forms"
+import { AbstractControl, ValidationErrors } from '@angular/forms'
 
 export function dateRangeValidator(control: AbstractControl): ValidationErrors | null {
   const from = control.get('dateFrom')?.value as Date | null

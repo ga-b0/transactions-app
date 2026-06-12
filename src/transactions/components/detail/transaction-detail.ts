@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, inject, input, signal } from '@angular/core'
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  inject,
+  input,
+  signal,
+} from '@angular/core'
 import { Router } from '@angular/router'
 import { DatePipe, JsonPipe } from '@angular/common'
 import { MatButtonModule } from '@angular/material/button'
@@ -6,10 +13,10 @@ import { MatIconModule } from '@angular/material/icon'
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner'
 import { MatDialog } from '@angular/material/dialog'
 import { MatSnackBar } from '@angular/material/snack-bar'
-import { TransactionsService } from '../services/Transactions'
+import { TransactionsService } from '../../services/Transactions'
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
-import { TransactionStatus } from '../enums/transaction-status.enum'
-import { ConfirmDialog } from '../../shared/confirm-dialog/confirm-dialog'
+import { TransactionStatus } from '../../enums/transaction-status.enum'
+import { ConfirmDialog } from '../../../shared/components/confirm-dialog/confirm-dialog'
 import { catchError, EMPTY, tap } from 'rxjs'
 
 @Component({
@@ -49,9 +56,12 @@ export class TransactionDetail {
         message: '¿Desea enviar esta transacción a reproceso?',
       },
     })
-    dialogRef.afterClosed().pipe(takeUntilDestroyed(this._destroyRef)).subscribe((confirmed) => {
-      if (confirmed) this._reprocess()
-    })
+    dialogRef
+      .afterClosed()
+      .pipe(takeUntilDestroyed(this._destroyRef))
+      .subscribe((confirmed) => {
+        if (confirmed) this._reprocess()
+      })
   }
 
   private _reprocess(): void {

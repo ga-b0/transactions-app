@@ -5,7 +5,9 @@
     </button>
 
     <div class="flex-1 min-w-0">
-      <h1 id="tx-detail-heading" class="text-2xl font-bold m-0 mb-1 text-gray-900 leading-[1.2]">Detalle de Transacción</h1>
+      <h1 id="tx-detail-heading" class="text-2xl font-bold m-0 mb-1 text-gray-900 leading-[1.2]">
+        Detalle de Transacción
+      </h1>
       @if (transaction.hasValue()) {
         <p class="detail-uuid">{{ transaction.value()!.id }}</p>
       }
@@ -39,7 +41,10 @@
   }
 
   @if (transaction.error()) {
-    <div class="flex flex-col items-center gap-3 py-16 px-6 text-[var(--color-error)] text-center" role="alert">
+    <div
+      class="flex flex-col items-center gap-3 py-16 px-6 text-[var(--color-error)] text-center"
+      role="alert"
+    >
       <mat-icon class="icon-state">error_outline</mat-icon>
       <p class="m-0">Error al cargar la transacción</p>
       <button mat-stroked-button (click)="transaction.reload()">Reintentar</button>
@@ -50,7 +55,9 @@
     @let tx = transaction.value()!;
     <div class="grid grid-cols-2 gap-4 mb-4 max-[768px]:grid-cols-1">
       <article class="card" aria-labelledby="info-heading">
-        <h2 id="info-heading" class="text-[1.1rem] font-semibold m-0 mb-4 text-gray-900">Información General</h2>
+        <h2 id="info-heading" class="text-[1.1rem] font-semibold m-0 mb-4 text-gray-900">
+          Información General
+        </h2>
         <dl class="info-list grid grid-cols-[auto_1fr] gap-y-2 gap-x-8 m-0 text-sm">
           <dt>ID Externo</dt>
           <dd class="mono">{{ tx.external_id ?? '—' }}</dd>
@@ -85,13 +92,17 @@
 
     @if (tx.payload) {
       <article class="card mb-4" aria-labelledby="payload-heading">
-        <h2 id="payload-heading" class="text-[1.1rem] font-semibold m-0 mb-4 text-gray-900">Payload</h2>
+        <h2 id="payload-heading" class="text-[1.1rem] font-semibold m-0 mb-4 text-gray-900">
+          Payload
+        </h2>
         <pre class="code-block">{{ tx.payload | json }}</pre>
       </article>
     }
 
     <article class="card mb-4" aria-labelledby="events-heading">
-      <h2 id="events-heading" class="text-[1.1rem] font-semibold m-0 mb-4 text-gray-900">Historial de Eventos</h2>
+      <h2 id="events-heading" class="text-[1.1rem] font-semibold m-0 mb-4 text-gray-900">
+        Historial de Eventos
+      </h2>
 
       @if (events.isLoading()) {
         <div class="flex justify-center p-6" role="status" aria-label="Cargando eventos">
@@ -106,14 +117,21 @@
         } @else {
           <ul class="list-none p-0 m-0" role="list">
             @for (event of eventList; track event.id) {
-              <li class="flex items-center gap-3 py-2.5 text-sm border-b border-gray-100 last:border-b-0 max-[768px]:flex-wrap">
-                <time class="text-gray-400 text-[0.8rem] whitespace-nowrap min-w-[170px] max-[768px]:min-w-0" [attr.datetime]="event.timestamp">
+              <li
+                class="flex items-center gap-3 py-2.5 text-sm border-b border-gray-100 last:border-b-0 max-[768px]:flex-wrap"
+              >
+                <time
+                  class="text-gray-400 text-[0.8rem] whitespace-nowrap min-w-[170px] max-[768px]:min-w-0"
+                  [attr.datetime]="event.timestamp"
+                >
                   {{ event.timestamp | date: 'medium' }}
                 </time>
                 <span [class]="statusClasses[event.status]">{{ event.status }}</span>
                 <span class="flex-1">{{ event.message }}</span>
                 @if (event.actor) {
-                  <span class="text-gray-300 text-[0.8rem] whitespace-nowrap">{{ event.actor }}</span>
+                  <span class="text-gray-300 text-[0.8rem] whitespace-nowrap">{{
+                    event.actor
+                  }}</span>
                 }
               </li>
             }

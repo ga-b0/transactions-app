@@ -1,6 +1,11 @@
 <section class="p-6 max-w-350 mx-auto max-[600px]:p-4" aria-labelledby="tx-list-heading">
   <header class="mb-4">
-    <h1 id="tx-list-heading" class="text-[1.75rem] font-semibold m-0 mb-0.5 text-gray-900 leading-[1.2]">Transacciones</h1>
+    <h1
+      id="tx-list-heading"
+      class="text-[1.75rem] font-semibold m-0 mb-0.5 text-gray-900 leading-[1.2]"
+    >
+      Transacciones
+    </h1>
     @if (transactionsCount() > 0) {
       <p class="text-sm text-gray-500 m-0">{{ transactionsCount() | number }} resultados</p>
     }
@@ -74,7 +79,10 @@
       </div>
 
       @if (filtersForm.errors?.['dateRange']) {
-        <p class="flex items-center gap-1.5 m-0 mb-2 px-1 text-[0.8rem] text-[var(--color-error)]" role="alert">
+        <p
+          class="flex items-center gap-1.5 m-0 mb-2 px-1 text-[0.8rem] text-[var(--color-error)]"
+          role="alert"
+        >
           <mat-icon class="filter-error-icon">warning</mat-icon>
           La fecha "Desde" no puede ser posterior a "Hasta"
         </p>

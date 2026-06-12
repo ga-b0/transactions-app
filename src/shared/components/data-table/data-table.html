@@ -3,7 +3,10 @@
 }
 
 @if (hasError() && !loading()) {
-  <div class="flex flex-col items-center gap-3 py-16 px-6 text-center text-[var(--color-error)]" role="alert">
+  <div
+    class="flex flex-col items-center gap-3 py-16 px-6 text-center text-[var(--color-error)]"
+    role="alert"
+  >
     <mat-icon class="icon-state">error_outline</mat-icon>
     <p class="m-0 text-[0.9rem]">Error al cargar los datos. Intenta de nuevo.</p>
     <button mat-stroked-button (click)="retry.emit()">Reintentar</button>

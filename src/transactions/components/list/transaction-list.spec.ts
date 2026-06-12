@@ -5,14 +5,14 @@ import { signal, WritableSignal } from '@angular/core'
 import { of } from 'rxjs'
 import { PageEvent } from '@angular/material/paginator'
 import { TransactionList } from './transaction-list'
-import { TransactionsService } from '../services/Transactions'
-import { TransactionFiltersState } from '../services/TransactionFiltersState'
-import { FiltersSnapshot } from '../interfaces/filter-snapshot.interface'
-import { Transaction } from '../interfaces/transactions.interface'
-import { TransactionFilters } from '../interfaces/transactions-filters.interface'
-import { TransactionStatus } from '../enums/transaction-status.enum'
-import { TransactionType } from '../enums/transaction-type.enum'
-import { SourceSystem } from '../enums/source-system.enum'
+import { TransactionsService } from '../../services/Transactions'
+import { TransactionFiltersState } from '../../services/TransactionFiltersState'
+import { FiltersSnapshot } from '../../interfaces/filter-snapshot.interface'
+import { Transaction } from '../../interfaces/transactions.interface'
+import { TransactionFilters } from '../../interfaces/transactions-filters.interface'
+import { TransactionStatus } from '../../enums/transaction-status.enum'
+import { TransactionType } from '../../enums/transaction-type.enum'
+import { SourceSystem } from '../../enums/source-system.enum'
 
 const MOCK_TX: Transaction = {
   id: 'uuid-001-abc',
@@ -62,11 +62,13 @@ async function setup(snapshot: FiltersSnapshot | null = null): Promise<SetupResu
       {
         provide: TransactionsService,
         useValue: {
-          getTransactions: vi.fn().mockImplementation((factory: () => TransactionFilters | null) => {
-            capturedFactory = factory
-            factory()
-            return makeMockResource([MOCK_TX])
-          }),
+          getTransactions: vi
+            .fn()
+            .mockImplementation((factory: () => TransactionFilters | null) => {
+              capturedFactory = factory
+              factory()
+              return makeMockResource([MOCK_TX])
+            }),
           getTransactionsCount: vi.fn().mockReturnValue(of(1)),
         },
       },
@@ -218,7 +220,9 @@ describe('TransactionList', () => {
   it('clears filters when the clear button is clicked', async () => {
     const { component, fixture } = await setup()
     const spy = vi.spyOn(component, 'clearFilters')
-    const clearBtn = (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>('.h-14')
+    const clearBtn = (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>(
+      '.h-14'
+    )
     clearBtn?.click()
     expect(spy).toHaveBeenCalled()
   })

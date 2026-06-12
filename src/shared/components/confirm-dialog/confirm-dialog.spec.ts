@@ -3,7 +3,7 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog'
 import { provideNoopAnimations } from '@angular/platform-browser/animations'
 import { vi } from 'vitest'
 import { ConfirmDialog } from './confirm-dialog'
-import { ConfirmDialogData } from '../interfaces/confirm-dialog.interface'
+import { ConfirmDialogData } from '../../interfaces/confirm-dialog.interface'
 
 const mockDialogRef = { close: vi.fn() }
 
@@ -55,7 +55,12 @@ describe('ConfirmDialog', () => {
   })
 
   it('exposes injected dialog data', async () => {
-    const data: ConfirmDialogData = { title: 'T', message: 'M', confirmLabel: 'OK', cancelLabel: 'NO' }
+    const data: ConfirmDialogData = {
+      title: 'T',
+      message: 'M',
+      confirmLabel: 'OK',
+      cancelLabel: 'NO',
+    }
     const f = await setup(data)
     expect(f.componentInstance.data).toEqual(data)
   })

@@ -5,12 +5,12 @@ import { of, throwError } from 'rxjs'
 import { MatDialog } from '@angular/material/dialog'
 import { MatSnackBar } from '@angular/material/snack-bar'
 import { TransactionDetail } from './transaction-detail'
-import { TransactionsService } from '../services/Transactions'
-import { Transaction } from '../interfaces/transactions.interface'
-import { TransactionEvent } from '../interfaces/transaction-event.interface'
-import { TransactionStatus } from '../enums/transaction-status.enum'
-import { TransactionType } from '../enums/transaction-type.enum'
-import { SourceSystem } from '../enums/source-system.enum'
+import { TransactionsService } from '../../services/Transactions'
+import { Transaction } from '../../interfaces/transactions.interface'
+import { TransactionEvent } from '../../interfaces/transaction-event.interface'
+import { TransactionStatus } from '../../enums/transaction-status.enum'
+import { TransactionType } from '../../enums/transaction-type.enum'
+import { SourceSystem } from '../../enums/source-system.enum'
 
 interface ResourceMock<T> {
   value: Signal<T | undefined>
@@ -88,16 +88,18 @@ interface SetupResult {
   eventsResource: ResourceMock<TransactionEvent[]>
 }
 
-async function setup(options: {
-  transaction?: Transaction
-  events?: TransactionEvent[]
-  reprocessResult?: 'success' | 'error'
-  dialogConfirmed?: boolean
-  txLoading?: boolean
-  txError?: boolean
-  eventsLoading?: boolean
-  eventsError?: boolean
-} = {}): Promise<SetupResult> {
+async function setup(
+  options: {
+    transaction?: Transaction
+    events?: TransactionEvent[]
+    reprocessResult?: 'success' | 'error'
+    dialogConfirmed?: boolean
+    txLoading?: boolean
+    txError?: boolean
+    eventsLoading?: boolean
+    eventsError?: boolean
+  } = {}
+): Promise<SetupResult> {
   const {
     transaction = MOCK_TX,
     events = [],
@@ -120,9 +122,11 @@ async function setup(options: {
     : eventsError
       ? makeErrorResource<TransactionEvent[]>()
       : makeEventsResource(events)
-  const reprocessSpy = vi.fn().mockReturnValue(
-    reprocessResult === 'success' ? of(undefined) : throwError(() => new Error('Server error')),
-  )
+  const reprocessSpy = vi
+    .fn()
+    .mockReturnValue(
+      reprocessResult === 'success' ? of(undefined) : throwError(() => new Error('Server error'))
+    )
   const dialogSpy = {
     open: vi.fn().mockReturnValue({ afterClosed: () => of(dialogConfirmed) }),
   }
@@ -151,7 +155,16 @@ async function setup(options: {
   fixture.detectChanges()
   await fixture.whenStable()
 
-  return { fixture, component: fixture.componentInstance, routerSpy, reprocessSpy, dialogSpy, snackBarSpy, txResource, eventsResource }
+  return {
+    fixture,
+    component: fixture.componentInstance,
+    routerSpy,
+    reprocessSpy,
+    dialogSpy,
+    snackBarSpy,
+    txResource,
+    eventsResource,
+  }
 }
 
 describe('TransactionDetail', () => {
@@ -175,14 +188,18 @@ describe('TransactionDetail', () => {
   it('shows reprocess button only for FAILED transactions', async () => {
     const { fixture } = await setup({ transaction: FAILED_TX })
     fixture.detectChanges()
-    const btn = (fixture.nativeElement as HTMLElement).querySelector('[aria-label="Reprocesar transacción"]')
+    const btn = (fixture.nativeElement as HTMLElement).querySelector(
+      '[aria-label="Reprocesar transacción"]'
+    )
     expect(btn).not.toBeNull()
   })
 
   it('hides reprocess button for non-FAILED transactions', async () => {
     const { fixture } = await setup({ transaction: MOCK_TX })
     fixture.detectChanges()
-    const btn = (fixture.nativeElement as HTMLElement).querySelector('[aria-label="Reprocesar transacción"]')
+    const btn = (fixture.nativeElement as HTMLElement).querySelector(
+      '[aria-label="Reprocesar transacción"]'
+    )
     expect(btn).toBeNull()
   })
 
@@ -193,34 +210,46 @@ describe('TransactionDetail', () => {
   })
 
   it('calls reprocessTransaction when dialog is confirmed', async () => {
-    const { component, reprocessSpy } = await setup({ transaction: FAILED_TX, dialogConfirmed: true })
+    const { component, reprocessSpy } = await setup({
+      transaction: FAILED_TX,
+      dialogConfirmed: true,
+    })
     component.confirmReprocess()
     expect(reprocessSpy).toHaveBeenCalledWith('tx-abc-001')
   })
 
   it('does not call reprocessTransaction when dialog is canceled', async () => {
-    const { component, reprocessSpy } = await setup({ transaction: FAILED_TX, dialogConfirmed: false })
+    const { component, reprocessSpy } = await setup({
+      transaction: FAILED_TX,
+      dialogConfirmed: false,
+    })
     component.confirmReprocess()
     expect(reprocessSpy).not.toHaveBeenCalled()
   })
 
   it('shows success snackbar after successful reprocess', async () => {
-    const { component, snackBarSpy } = await setup({ transaction: FAILED_TX, reprocessResult: 'success' })
+    const { component, snackBarSpy } = await setup({
+      transaction: FAILED_TX,
+      reprocessResult: 'success',
+    })
     component.confirmReprocess()
     expect(snackBarSpy.open).toHaveBeenCalledWith(
       expect.stringContaining('reproceso'),
       expect.any(String),
-      expect.any(Object),
+      expect.any(Object)
     )
   })
 
   it('shows error snackbar after failed reprocess', async () => {
-    const { component, snackBarSpy } = await setup({ transaction: FAILED_TX, reprocessResult: 'error' })
+    const { component, snackBarSpy } = await setup({
+      transaction: FAILED_TX,
+      reprocessResult: 'error',
+    })
     component.confirmReprocess()
     expect(snackBarSpy.open).toHaveBeenCalledWith(
       expect.stringContaining('Error'),
       expect.any(String),
-      expect.any(Object),
+      expect.any(Object)
     )
   })
 
@@ -297,7 +326,7 @@ describe('TransactionDetail', () => {
     const { fixture } = await setup({ eventsLoading: true })
     fixture.detectChanges()
     const spinner = (fixture.nativeElement as HTMLElement).querySelector(
-      'mat-progress-spinner[diameter="32"]',
+      'mat-progress-spinner[diameter="32"]'
     )
     expect(spinner).not.toBeNull()
   })
@@ -312,7 +341,7 @@ describe('TransactionDetail', () => {
     const { fixture } = await setup({ txLoading: true })
     fixture.detectChanges()
     const spinner = (fixture.nativeElement as HTMLElement).querySelector(
-      'mat-progress-spinner[diameter="48"]',
+      'mat-progress-spinner[diameter="48"]'
     )
     expect(spinner).not.toBeNull()
   })
@@ -321,7 +350,7 @@ describe('TransactionDetail', () => {
     const { fixture } = await setup({ txError: true })
     fixture.detectChanges()
     expect((fixture.nativeElement as HTMLElement).textContent).toContain(
-      'Error al cargar la transacción',
+      'Error al cargar la transacción'
     )
   })
 
@@ -334,7 +363,9 @@ describe('TransactionDetail', () => {
   it('calls transaction.reload when retry button is clicked in error state', async () => {
     const { fixture, txResource } = await setup({ txError: true })
     fixture.detectChanges()
-    ;(fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>('[mat-stroked-button]')?.click()
+    ;(fixture.nativeElement as HTMLElement)
+      .querySelector<HTMLButtonElement>('[mat-stroked-button]')
+      ?.click()
     expect(txResource.reload).toHaveBeenCalled()
   })
 })

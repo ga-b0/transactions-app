@@ -1,5 +1,5 @@
-import { AbstractControl, ValidationErrors } from "@angular/forms"
-import { UUID_REGEX } from "./uuid-regex"
+import { AbstractControl, ValidationErrors } from '@angular/forms'
+import { UUID_REGEX } from './uuid-regex'
 
 export function uuidValidator(control: AbstractControl): ValidationErrors | null {
   const value = ((control.value as string | null) ?? '').trim()

@@ -3,7 +3,7 @@ import { MatPaginatorModule, PageEvent } from '@angular/material/paginator'
 import { MatProgressBarModule } from '@angular/material/progress-bar'
 import { MatButtonModule } from '@angular/material/button'
 import { MatIconModule } from '@angular/material/icon'
-import { ColumnDef } from '../interfaces/column-def.interface'
+import { ColumnDef } from '../../interfaces/column-def.interface'
 
 @Component({
   selector: 'app-data-table',

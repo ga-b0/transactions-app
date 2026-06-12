@@ -103,7 +103,9 @@ describe('TransactionsService', () => {
     })
 
     it('appends dateFrom as ISO date (gte)', () => {
-      service.getTransactionsCount({ ...BASE_FILTERS, dateFrom: new Date('2024-06-01') }).subscribe()
+      service
+        .getTransactionsCount({ ...BASE_FILTERS, dateFrom: new Date('2024-06-01') })
+        .subscribe()
       const req = httpMock.expectOne((r) => r.url.includes('received_at=gte.2024-06-01'))
       flush(req)
     })
@@ -115,7 +117,9 @@ describe('TransactionsService', () => {
     })
 
     it('appends external_id with eq operator for search', () => {
-      service.getTransactionsCount({ ...BASE_FILTERS, search: 'e9f0a1b2-c3d4-5678-2345-789012345678' }).subscribe()
+      service
+        .getTransactionsCount({ ...BASE_FILTERS, search: 'e9f0a1b2-c3d4-5678-2345-789012345678' })
+        .subscribe()
       const req = httpMock.expectOne((r) => r.url.includes('external_id=eq.'))
       expect(req.request.url).toContain('external_id=eq.e9f0a1b2-c3d4-5678-2345-789012345678')
       flush(req)
@@ -142,7 +146,7 @@ describe('TransactionsService', () => {
         .getTransactionsCount({ ...BASE_FILTERS, status: 'FAILED', type: 'REFUND' })
         .subscribe()
       const req = httpMock.expectOne(
-        (r) => r.url.includes('status=eq.FAILED') && r.url.includes('type=eq.REFUND'),
+        (r) => r.url.includes('status=eq.FAILED') && r.url.includes('type=eq.REFUND')
       )
       flush(req)
     })
@@ -178,7 +182,7 @@ describe('TransactionsService', () => {
       })
       TestBed.flushEffects()
       const req = httpMock.expectOne(
-        (r) => r.url.includes('/rest/v1/transactions') && r.url.includes('select=*'),
+        (r) => r.url.includes('/rest/v1/transactions') && r.url.includes('select=*')
       )
       expect(req.request.url).toContain('limit=25')
       expect(req.request.url).toContain('offset=50')
@@ -188,11 +192,16 @@ describe('TransactionsService', () => {
 
     it('includes filter query when status filter is set', () => {
       TestBed.runInInjectionContext(() => {
-        service.getTransactions(() => ({ ...BASE_FILTERS, status: 'COMPLETED', limit: 10, offset: 0 }))
+        service.getTransactions(() => ({
+          ...BASE_FILTERS,
+          status: 'COMPLETED',
+          limit: 10,
+          offset: 0,
+        }))
       })
       TestBed.flushEffects()
       const req = httpMock.expectOne(
-        (r) => r.url.includes('status=eq.COMPLETED') && r.url.includes('select=*'),
+        (r) => r.url.includes('status=eq.COMPLETED') && r.url.includes('select=*')
       )
       req.flush([])
     })
@@ -206,7 +215,7 @@ describe('TransactionsService', () => {
       })
       TestBed.flushEffects()
       const req = httpMock.expectOne(
-        (r) => r.url.includes('id=eq.tx-unique-id') && r.url.includes('select=*'),
+        (r) => r.url.includes('id=eq.tx-unique-id') && r.url.includes('select=*')
       )
       expect(req.request.headers.get('Accept')).toContain('pgrst.object')
       req.flush({})
@@ -222,8 +231,7 @@ describe('TransactionsService', () => {
       TestBed.flushEffects()
       const req = httpMock.expectOne(
         (r) =>
-          r.url.includes('transaction_id=eq.tx-for-events') &&
-          r.url.includes('order=timestamp.asc'),
+          r.url.includes('transaction_id=eq.tx-for-events') && r.url.includes('order=timestamp.asc')
       )
       req.flush([])
     })

@@ -20,16 +20,16 @@ import { PageEvent } from '@angular/material/paginator'
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms'
 import { DatePipe, DecimalPipe } from '@angular/common'
 import { debounceTime, of, switchMap } from 'rxjs'
-import { TransactionsService } from '../services/Transactions'
-import { TransactionFiltersState } from '../services/TransactionFiltersState'
-import { TransactionFilters } from '../interfaces/transactions-filters.interface'
-import { ColumnDef } from '../../shared/interfaces/column-def.interface'
-import { DataTable } from '../../shared/data-table/data-table'
-import { Transaction } from '../interfaces/transactions.interface'
-import { TransactionStatus } from '../enums/transaction-status.enum'
-import { dateRangeValidator } from '../../utils/date-range-valitador'
-import { uuidValidator } from '../../utils/uuid-validator'
-import { UUID_REGEX } from '../../utils/uuid-regex'
+import { TransactionsService } from '../../services/Transactions'
+import { TransactionFiltersState } from '../../services/TransactionFiltersState'
+import { TransactionFilters } from '../../interfaces/transactions-filters.interface'
+import { ColumnDef } from '../../../shared/interfaces/column-def.interface'
+import { DataTable } from '../../../shared/components/data-table/data-table'
+import { Transaction } from '../../interfaces/transactions.interface'
+import { TransactionStatus } from '../../enums/transaction-status.enum'
+import { dateRangeValidator } from '../../../utils/date-range-valitador'
+import { uuidValidator } from '../../../utils/uuid-validator'
+import { UUID_REGEX } from '../../../utils/uuid-regex'
 
 @Component({
   selector: 'app-transaction-list',
@@ -107,13 +107,12 @@ export class TransactionList {
       dateFrom: new FormControl<Date | null>(this._filtersState.snapshot()?.dateFrom ?? null),
       dateTo: new FormControl<Date | null>(this._filtersState.snapshot()?.dateTo ?? null),
     },
-    { validators: dateRangeValidator },
+    { validators: dateRangeValidator }
   )
 
-  private readonly _formValue = toSignal(
-    this.filtersForm.valueChanges.pipe(debounceTime(300)),
-    { initialValue: this.filtersForm.value },
-  )
+  private readonly _formValue = toSignal(this.filtersForm.valueChanges.pipe(debounceTime(300)), {
+    initialValue: this.filtersForm.value,
+  })
 
   readonly pageSize = signal(10)
   readonly pageIndex = signal(0)
@@ -201,5 +200,4 @@ export class TransactionList {
     this.pageIndex.set(0)
     this.pageSize.set(10)
   }
-
 }
