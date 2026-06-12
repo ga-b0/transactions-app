@@ -1,5 +1,16 @@
 @import 'tailwindcss';
 
+:root {
+  --color-error: #d32f2f;
+}
+
+/* ── Shared icon state ── */
+.icon-state {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+}
+
 /* ── Status badges (shared across components) ── */
 
 .status-badge {
