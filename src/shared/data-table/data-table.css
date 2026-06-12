@@ -1,0 +1,45 @@
+:host {
+  display: block;
+}
+
+mat-progress-bar {
+  display: block;
+}
+
+.dt-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.54);
+  background: #fafafa;
+  border-bottom: 1px solid #e0e0e0;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.dt-table td {
+  padding: 12px 16px;
+  font-size: 0.875rem;
+  color: rgba(0, 0, 0, 0.87);
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.dt-table tbody tr:hover {
+  background: #fafafa;
+}
+
+.cell-id {
+  font-family: 'Roboto Mono', monospace;
+  font-weight: 600;
+}
+
+.cell-date {
+  color: #616161;
+  white-space: nowrap;
+}
+
+.action-btn {
+  width: 36px;
+  height: 36px;
+}

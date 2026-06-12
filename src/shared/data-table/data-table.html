@@ -1,0 +1,77 @@
+@if (loading()) {
+  <mat-progress-bar mode="indeterminate" />
+}
+
+@if (hasError() && !loading()) {
+  <div class="flex flex-col items-center gap-3 py-16 px-6 text-center text-[var(--color-error)]" role="alert">
+    <mat-icon class="icon-state">error_outline</mat-icon>
+    <p class="m-0 text-[0.9rem]">Error al cargar los datos. Intenta de nuevo.</p>
+    <button mat-stroked-button (click)="retry.emit()">Reintentar</button>
+  </div>
+}
+
+@if (!hasError() && !loading() && rows().length === 0) {
+  <div class="flex flex-col items-center gap-3 py-16 px-6 text-center text-gray-400" role="status">
+    <mat-icon class="icon-state">inbox</mat-icon>
+    <p class="m-0 text-[0.9rem]">{{ emptyMessage() }}</p>
+    <button mat-stroked-button type="button" (click)="clearFilters.emit()">Limpiar filtros</button>
+  </div>
+}
+
+@if (!hasError() && (loading() || rows().length > 0)) {
+  <div class="overflow-x-auto">
+    <table class="dt-table w-full border-collapse" [attr.aria-label]="ariaLabel()">
+      <thead>
+        <tr>
+          @for (col of columns(); track col.header) {
+            <th>{{ col.header }}</th>
+          }
+          @if (showActions()) {
+            <th>Acciones</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows(); track row) {
+          <tr>
+            @for (col of columns(); track col.header) {
+              <td>
+                @let value = cellValue(row, col);
+
+                @if (col.cssClass) {
+                  <span [class]="col.cssClass(row)">{{ value }}</span>
+                } @else {
+                  {{ value }}
+                }
+              </td>
+            }
+            @if (showActions()) {
+              <td>
+                <button
+                  mat-icon-button
+                  class="action-btn"
+                  (click)="rowAction.emit(row)"
+                  aria-label="Ver detalle"
+                >
+                  <mat-icon>visibility</mat-icon>
+                </button>
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="flex justify-end border-t border-gray-100">
+    <mat-paginator
+      [pageSize]="pageSize()"
+      [pageIndex]="pageIndex()"
+      [pageSizeOptions]="pageSizeOptions()"
+      [length]="total()"
+      [showFirstLastButtons]="true"
+      (page)="pageChange.emit($event)"
+      aria-label="Paginación"
+    />
+  </div>
+}
