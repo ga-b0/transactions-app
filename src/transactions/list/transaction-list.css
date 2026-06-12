@@ -1,0 +1,45 @@
+:host {
+  display: block;
+}
+
+.filters-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.filters-row-dates {
+  grid-template-columns: 1fr 1fr auto;
+  align-items: end;
+}
+
+.filter-error-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+}
+
+@media (max-width: 900px) {
+  .filters-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .filters-row-dates {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .filter-clear-slot {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .filters-row {
+    grid-template-columns: 1fr;
+  }
+
+  .filters-row-dates {
+    grid-template-columns: 1fr;
+  }
+}

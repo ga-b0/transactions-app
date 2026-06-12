@@ -1,6 +1,6 @@
 export enum TransactionType {
   Payment = 'PAYMENT',
   Refund = 'REFUND',
-  Tranfer = 'TRANSFER',
+  Transfer = 'TRANSFER',
   Fee = 'FEE',
 }

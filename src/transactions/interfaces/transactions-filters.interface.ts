@@ -1,8 +1,8 @@
 export interface TransactionFilters {
-  status: string | null
-  type: string | null
-  sourceSystem: string | null
-  search: string | null
+  status: string
+  type: string
+  sourceSystem: string
+  search: string
   dateFrom: Date | null
   dateTo: Date | null
   limit: number

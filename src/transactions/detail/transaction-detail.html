@@ -1,0 +1,125 @@
+<section class="p-6 max-w-300 mx-auto max-[768px]:p-4" aria-labelledby="tx-detail-heading">
+  <header class="flex items-center gap-4 mb-6 flex-wrap">
+    <button mat-icon-button class="back-btn" (click)="goBack()" aria-label="Volver a la lista">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+
+    <div class="flex-1 min-w-0">
+      <h1 id="tx-detail-heading" class="text-2xl font-bold m-0 mb-1 text-gray-900 leading-[1.2]">Detalle de Transacción</h1>
+      @if (transaction.hasValue()) {
+        <p class="detail-uuid">{{ transaction.value()!.id }}</p>
+      }
+    </div>
+
+    @if (transaction.hasValue()) {
+      @let tx = transaction.value()!;
+      <span [class]="statusClasses[tx.status]">
+        {{ tx.status }}
+      </span>
+
+      @if (tx.status === TransactionStatus.Failed) {
+        <button
+          mat-flat-button
+          color="warn"
+          [disabled]="isReprocessing()"
+          (click)="confirmReprocess()"
+          aria-label="Reprocesar transacción"
+        >
+          <mat-icon>replay</mat-icon>
+          {{ isReprocessing() ? 'Reprocesando...' : 'Reprocesar' }}
+        </button>
+      }
+    }
+  </header>
+
+  @if (transaction.isLoading()) {
+    <div class="flex justify-center p-16" role="status" aria-label="Cargando transacción">
+      <mat-progress-spinner mode="indeterminate" diameter="48" />
+    </div>
+  }
+
+  @if (transaction.error()) {
+    <div class="flex flex-col items-center gap-3 py-16 px-6 text-[var(--color-error)] text-center" role="alert">
+      <mat-icon class="icon-state">error_outline</mat-icon>
+      <p class="m-0">Error al cargar la transacción</p>
+      <button mat-stroked-button (click)="transaction.reload()">Reintentar</button>
+    </div>
+  }
+
+  @if (transaction.hasValue()) {
+    @let tx = transaction.value()!;
+    <div class="grid grid-cols-2 gap-4 mb-4 max-[768px]:grid-cols-1">
+      <article class="card" aria-labelledby="info-heading">
+        <h2 id="info-heading" class="text-[1.1rem] font-semibold m-0 mb-4 text-gray-900">Información General</h2>
+        <dl class="info-list grid grid-cols-[auto_1fr] gap-y-2 gap-x-8 m-0 text-sm">
+          <dt>ID Externo</dt>
+          <dd class="mono">{{ tx.external_id ?? '—' }}</dd>
+
+          <dt>Tipo</dt>
+          <dd>{{ tx.type }}</dd>
+
+          <dt>Sistema Origen</dt>
+          <dd>{{ tx.source_system }}</dd>
+
+          <dt>Recibido</dt>
+          <dd>{{ tx.received_at | date: 'medium' }}</dd>
+
+          <dt>Última actualización</dt>
+          <dd>{{ tx.last_updated | date: 'medium' }}</dd>
+
+          <dt>Creado</dt>
+          <dd>{{ tx.created_at | date: 'medium' }}</dd>
+        </dl>
+      </article>
+
+      @if (tx.error_message) {
+        <article class="card border-l-4 border-l-red-500" aria-labelledby="error-heading">
+          <h2 id="error-heading" class="error-title text-[1.1rem] font-semibold m-0 mb-4">
+            <mat-icon aria-hidden="true">error</mat-icon>
+            Error
+          </h2>
+          <pre class="error-pre">{{ tx.error_message }}</pre>
+        </article>
+      }
+    </div>
+
+    @if (tx.payload) {
+      <article class="card mb-4" aria-labelledby="payload-heading">
+        <h2 id="payload-heading" class="text-[1.1rem] font-semibold m-0 mb-4 text-gray-900">Payload</h2>
+        <pre class="code-block">{{ tx.payload | json }}</pre>
+      </article>
+    }
+
+    <article class="card mb-4" aria-labelledby="events-heading">
+      <h2 id="events-heading" class="text-[1.1rem] font-semibold m-0 mb-4 text-gray-900">Historial de Eventos</h2>
+
+      @if (events.isLoading()) {
+        <div class="flex justify-center p-6" role="status" aria-label="Cargando eventos">
+          <mat-progress-spinner diameter="32" mode="indeterminate" />
+        </div>
+      } @else if (events.error()) {
+        <p class="text-center p-6 text-red-500 text-sm m-0">Error al cargar eventos</p>
+      } @else if (events.hasValue()) {
+        @let eventList = events.value()!;
+        @if (eventList.length === 0) {
+          <p class="text-center p-6 text-gray-400 text-sm m-0">Sin eventos registrados</p>
+        } @else {
+          <ul class="list-none p-0 m-0" role="list">
+            @for (event of eventList; track event.id) {
+              <li class="flex items-center gap-3 py-2.5 text-sm border-b border-gray-100 last:border-b-0 max-[768px]:flex-wrap">
+                <time class="text-gray-400 text-[0.8rem] whitespace-nowrap min-w-[170px] max-[768px]:min-w-0" [attr.datetime]="event.timestamp">
+                  {{ event.timestamp | date: 'medium' }}
+                </time>
+                <span [class]="statusClasses[event.status]">{{ event.status }}</span>
+                <span class="flex-1">{{ event.message }}</span>
+                @if (event.actor) {
+                  <span class="text-gray-300 text-[0.8rem] whitespace-nowrap">{{ event.actor }}</span>
+                }
+              </li>
+            }
+          </ul>
+        }
+      }
+    </article>
+  }
+</section>

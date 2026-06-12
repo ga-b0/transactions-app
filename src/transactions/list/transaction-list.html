@@ -1,0 +1,102 @@
+<section class="p-6 max-w-350 mx-auto max-[600px]:p-4" aria-labelledby="tx-list-heading">
+  <header class="mb-4">
+    <h1 id="tx-list-heading" class="text-[1.75rem] font-semibold m-0 mb-0.5 text-gray-900 leading-[1.2]">Transacciones</h1>
+    @if (transactionsCount() > 0) {
+      <p class="text-sm text-gray-500 m-0">{{ transactionsCount() | number }} resultados</p>
+    }
+  </header>
+
+  <div class="bg-white border border-gray-200 rounded-lg overflow-hidden">
+    <form [formGroup]="filtersForm" class="px-4 pt-4 pb-1">
+      <div class="filters-row">
+        <mat-form-field appearance="outline" subscriptSizing="fixed">
+          <mat-label>Estado</mat-label>
+          <mat-select formControlName="status">
+            <mat-option value="">Todos</mat-option>
+            <mat-option value="COMPLETED">Completado</mat-option>
+            <mat-option value="PENDING">Pendiente</mat-option>
+            <mat-option value="FAILED">Fallido</mat-option>
+            <mat-option value="REPROCESSING">Reprocesando</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" subscriptSizing="fixed">
+          <mat-label>Tipo</mat-label>
+          <mat-select formControlName="type">
+            <mat-option value="">Todos</mat-option>
+            <mat-option value="PAYMENT">Pago</mat-option>
+            <mat-option value="REFUND">Reembolso</mat-option>
+            <mat-option value="TRANSFER">Transferencia</mat-option>
+            <mat-option value="FEE">Comisión</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" subscriptSizing="fixed">
+          <mat-label>Sistema Origen</mat-label>
+          <mat-select formControlName="sourceSystem">
+            <mat-option value="">Todos</mat-option>
+            <mat-option value="CORE_BANKING">Core Bancario</mat-option>
+            <mat-option value="PAYMENT_GATEWAY">Pasarela de Pago</mat-option>
+            <mat-option value="WALLET">Wallet</mat-option>
+            <mat-option value="CRM">CRM</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" subscriptSizing="fixed">
+          <mat-label>Buscar por ID externo</mat-label>
+          <input matInput formControlName="search" [errorStateMatcher]="uuidErrorMatcher" />
+          <mat-icon matSuffix>search</mat-icon>
+          <mat-error>Ingresa un UUID válido</mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="filters-row filters-row-dates">
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>Desde</mat-label>
+          <input matInput [matDatepicker]="from" formControlName="dateFrom" />
+          <mat-datepicker-toggle matSuffix [for]="from" />
+          <mat-datepicker #from />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>Hasta</mat-label>
+          <input matInput [matDatepicker]="to" formControlName="dateTo" />
+          <mat-datepicker-toggle matSuffix [for]="to" />
+          <mat-datepicker #to />
+        </mat-form-field>
+
+        <div class="filter-clear-slot flex items-center pb-px">
+          <button mat-stroked-button type="button" (click)="clearFilters()" class="h-14">
+            <mat-icon>close</mat-icon>
+            Limpiar
+          </button>
+        </div>
+      </div>
+
+      @if (filtersForm.errors?.['dateRange']) {
+        <p class="flex items-center gap-1.5 m-0 mb-2 px-1 text-[0.8rem] text-[var(--color-error)]" role="alert">
+          <mat-icon class="filter-error-icon">warning</mat-icon>
+          La fecha "Desde" no puede ser posterior a "Hasta"
+        </p>
+      }
+    </form>
+
+    <app-data-table
+      [rows]="transactions.value() ?? []"
+      [columns]="columnDefs"
+      [loading]="transactions.isLoading()"
+      [hasError]="!!transactions.error()"
+      [total]="transactionsCount()"
+      [pageIndex]="pageIndex()"
+      [pageSize]="pageSize()"
+      [pageSizeOptions]="pageSizeOptions"
+      [showActions]="true"
+      ariaLabel="Listado de transacciones"
+      emptyMessage="No se encontraron transacciones con los filtros aplicados"
+      (pageChange)="onPageChange($event)"
+      (rowAction)="navigateToDetail($event)"
+      (retry)="transactions.reload()"
+      (clearFilters)="clearFilters()"
+    />
+  </div>
+</section>
