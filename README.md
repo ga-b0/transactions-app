@@ -5,10 +5,10 @@ Panel de monitoreo de transacciones financieras para equipos de operaciones. Per
 ## Capturas de pantalla
 
 ### Listado de transacciones
-![Listado de transacciones](public/transaction_list_monitor.png)
+![Listado de transacciones](public/transactions.png)
 
 ### Detalle de transacción
-![Detalle de transacción](public/transaction_detail_view.png)
+![Detalle de transacción](public/details.png)
 
 ## Stack tecnológico
 
@@ -43,24 +43,28 @@ pnpm install
 
 ## Configuración
 
-Las variables de conexión a Supabase se definen en `src/environments/`:
+Los archivos de entorno no están en el repositorio (están en `.gitignore`). Copia las plantillas incluidas y rellena tus credenciales de Supabase:
 
-| Archivo | Uso |
-|---|---|
-| `environment.development.ts` | Desarrollo local |
-| `environment.ts` | Build de producción |
+```bash
+cp src/environments/environment.example.ts src/environments/environment.ts
+cp src/environments/environment.development.example.ts src/environments/environment.development.ts
+```
+
+Edita ambos archivos con tu URL y tu **anon key** de Supabase:
 
 ```typescript
 export const environment = {
-  production: false,
+  production: false,          // true en environment.ts
   supabase: {
-    url: 'https://<proyecto>.supabase.co',
-    apiKey: '<anon-key>',
+    url: 'https://<tu-proyecto>.supabase.co',
+    apiKey: '<tu-anon-key>',
   },
 }
 ```
 
-> La `apiKey` es la **anon key** (clave publicable) de Supabase. No necesita ocultarse en variables de entorno del sistema operativo.
+> La `apiKey` es la **anon key** (clave publicable) de Supabase. No requiere ocultarse como variable de entorno del sistema operativo.
+
+> Si recibiste las credenciales por otro canal, úsalas directamente en los archivos copiados.
 
 ## Comandos
 
